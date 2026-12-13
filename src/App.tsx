@@ -1144,7 +1144,10 @@ const AdminDashboard = ({ user, onLogout }: { user: User, onLogout: () => void }
   );
 };
 
+let cancelInitialHashScroll = false;
+
 const scrollToSection = (id: string) => {
+  cancelInitialHashScroll = true;
   if (id === 'home') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
@@ -1474,7 +1477,7 @@ const CEOMessageSection = ({ content }: { content: SiteContent['ceoMessage'] }) 
   };
 
   return (
-    <section id="ceo-message" className="py-24 md:py-32 bg-white overflow-hidden">
+    <section id="ceo-message" className="py-24 md:py-32 bg-white overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <motion.div
@@ -1549,7 +1552,7 @@ const CEOMessageSection = ({ content }: { content: SiteContent['ceoMessage'] }) 
 
 const AboutSection = ({ content, onCtaClick }: { content: SiteContent['about'], onCtaClick: () => void }) => {
   return (
-    <section id="about" className="py-24 bg-brand-cream relative overflow-hidden">
+    <section id="about" className="py-24 bg-brand-cream relative overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
         <motion.div
            initial={{ opacity: 0, x: -30 }}
@@ -1614,6 +1617,21 @@ const AboutSection = ({ content, onCtaClick }: { content: SiteContent['about'], 
 const CoachesSection = () => {
   const coaches = [
     {
+      name: "이인주",
+      role: "CEO / 수석코치",
+      tags: ["KPC (한국코치협회)", "임상심리사"],
+      description: "사람의 마음을 읽는 상담 심리 전문성을 바탕으로 조직의 본질적 변화를 이끕니다.",
+      exp: [
+        "성균관대 경영대학원 Global AMCP 수료",
+        "상담 및 임상심리학 석사 / 교육공학 학사",
+        "조직 문화 및 리더십 소통 전문가",
+        "前 KT ACE강사 센터장",
+        "前 고운소아청소년과 학습발달심리센터 실장"
+      ],
+      image: "/images/lee.png",
+      position: "object-top"
+    },
+    {
       name: "김정향",
       role: "대표코치",
       tags: ["PCC (ICF)", "KPC (한국코치협회)"],
@@ -1626,21 +1644,6 @@ const CoachesSection = () => {
         "前 웅진 씽크빅 팀장 / 최연소 지국장"
       ],
       image: "/images/kim.png"
-    },
-    {
-      name: "이인주",
-      role: "수석코치",
-      tags: ["KPC (한국코치협회)", "임상심리사"],
-      description: "사람의 마음을 읽는 상담 심리 전문성을 바탕으로 조직의 본질적 변화를 이끕니다.",
-      exp: [
-        "성균관대 경영대학원 Global AMCP 수료",
-        "상담 및 임상심리학 석사 / 교육공학 학사",
-        "조직 문화 및 리더십 소통 전문가",
-        "前 KT ACE강사 센터장",
-        "前 고운소아청소년과 학습발달심리센터 실장"
-      ],
-      image: "/images/lee.png",
-      position: "object-top"
     },
     {
       name: "이정은",
@@ -1660,7 +1663,7 @@ const CoachesSection = () => {
   ];
 
   return (
-    <section id="coaches" className="py-24 bg-white">
+    <section id="coaches" className="py-24 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading 
           subtitle="Life Weavers" 
@@ -1762,7 +1765,7 @@ const ProgramsSection = () => {
   ];
 
   return (
-    <section id="programs" className="py-24 bg-[#F8F6F2]">
+    <section id="programs" className="py-24 bg-[#F8F6F2] scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <SectionHeading 
           subtitle="Our Lab" 
@@ -1806,7 +1809,7 @@ const MissionVisionSection = ({ mission, vision }: { mission: SiteContent['missi
   };
 
   return (
-    <section id="vision" className="py-24 md:py-32 bg-white relative overflow-hidden">
+    <section id="vision" className="py-24 md:py-32 bg-white relative overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Mission Column */}
@@ -1911,7 +1914,7 @@ const ValuesAndModelSection = ({ values, growthModel }: { values: SiteContent['v
   };
 
   return (
-    <section id="values" className="py-24 md:py-32 bg-brand-cream overflow-hidden">
+    <section id="values" className="py-24 md:py-32 bg-brand-cream overflow-hidden scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-20">
           
@@ -2027,7 +2030,7 @@ const PhilosophySection = ({ content }: { content: SiteContent['philosophy'] }) 
   };
 
   return (
-    <section id="philosophy" className="py-24 md:py-32 relative overflow-hidden bg-brand-navy text-brand-cream">
+    <section id="philosophy" className="py-24 md:py-32 relative overflow-hidden bg-brand-navy text-brand-cream scroll-mt-24">
       {/* Refined Weaving Background Decor */}
       <div className="absolute inset-0 opacity-[0.07] pointer-events-none">
         <svg viewBox="0 0 1000 1000" className="w-full h-full" preserveAspectRatio="none">
@@ -2173,7 +2176,7 @@ const PhilosophySection = ({ content }: { content: SiteContent['philosophy'] }) 
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-24 bg-brand-cream">
+    <section className="py-24 bg-brand-cream scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div>
@@ -2268,7 +2271,7 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-brand-navy text-brand-cream">
+    <section id="contact" className="py-24 bg-brand-navy text-brand-cream scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16">
           <motion.div
@@ -2468,6 +2471,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [showAdmin, setShowAdmin] = useState(false);
   const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_CONTENT);
+  const [isContentLoaded, setIsContentLoaded] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -2493,9 +2497,65 @@ export default function App() {
           contact: { ...DEFAULT_CONTENT.contact, ...data.contact },
         });
       }
+      setIsContentLoaded(true);
+    }, (error) => {
+      console.error('Public content listener error:', error);
+      setIsContentLoaded(true);
     });
     return () => unsub();
   }, []);
+
+  useEffect(() => {
+    if (showAdmin) return;
+
+    const scrollToHashElement = () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const targetId = decodeURIComponent(hash.slice(1));
+      if (!targetId) return;
+
+      if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    const handleUserScrollIntent = () => {
+      cancelInitialHashScroll = true;
+    };
+
+    window.addEventListener('wheel', handleUserScrollIntent, { passive: true, once: true });
+    window.addEventListener('touchstart', handleUserScrollIntent, { passive: true, once: true });
+
+    let timer: number | undefined;
+    if (window.location.hash && !cancelInitialHashScroll) {
+      const delay = isContentLoaded ? 300 : 500;
+      timer = window.setTimeout(() => {
+        if (!cancelInitialHashScroll) {
+          requestAnimationFrame(scrollToHashElement);
+        }
+      }, delay);
+    }
+
+    const handleHashChange = () => {
+      cancelInitialHashScroll = false;
+      requestAnimationFrame(scrollToHashElement);
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('wheel', handleUserScrollIntent);
+      window.removeEventListener('touchstart', handleUserScrollIntent);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [isContentLoaded, showAdmin]);
 
   const handleLogin = async () => {
     const provider = new GoogleAuthProvider();
