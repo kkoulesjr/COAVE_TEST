@@ -2261,20 +2261,66 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
     e.preventDefault();
     setState({ status: "submitting" });
     
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = (formData.get('name') as string).trim();
+    const email = (formData.get('email') as string).trim();
+    const service = (formData.get('service') as string).trim();
+    const message = (formData.get('message') as string).trim();
+
     const data = {
-      name: formData.get('name') as string,
-      email: formData.get('email') as string,
-      service: formData.get('service') as string,
-      message: formData.get('message') as string,
+      name,
+      email,
+      service,
+      message,
       createdAt: serverTimestamp(),
       status: 'new'
     };
+
+    const accessKey =
+      (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY ||
+      '72dc3670-c916-41a9-93ab-f86894902dbf';
     
     try {
-      await addDoc(collection(db, 'inquiries'), data);
+      const [firestoreResult, emailResult] = await Promise.allSettled([
+        addDoc(collection(db, 'inquiries'), data),
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `[COAVE 문의] ${service} - ${name}님`,
+            from_name: 'COAVE Coaching Lab',
+            replyto: email,
+            name,
+            email,
+            service,
+            message,
+          }),
+        }).then(async (res) => {
+          const json = await res.json();
+          if (!res.ok || !json.success) {
+            throw new Error(json.message || 'Email delivery failed');
+          }
+          return json;
+        })
+      ]);
+
+      if (firestoreResult.status === 'rejected') {
+        handleFirestoreError(firestoreResult.reason, OperationType.CREATE, 'inquiries');
+      }
+
+      if (emailResult.status === 'rejected') {
+        console.error('Web3Forms email error:', emailResult.reason);
+        setState({ status: "error" });
+        return;
+      }
+
       setState({ status: "success" });
-      (e.target as HTMLFormElement).reset();
+      form.reset();
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, 'inquiries');
       setState({ status: "error" });
