@@ -201,11 +201,22 @@ const DEFAULT_CONTENT: SiteContent = {
     subtitle: "Connect",
     title: "Start Your Journey",
     description: "당신의 성장을 위한 첫 번째 대화를 시작하세요. 코에이브의 문은 정기적인 코칭 상담을 원하는 분들에게 언제나 열려있습니다.",
-    email: "coaveadmin@gmail.com",
-    instagram: "@coave_coaching",
+    email: "coave_lab@naver.com",
+    instagram: "@coave_leb",
     linkedin: "Coave Coaching Lab",
     kakao: "https://open.kakao.com/me/coave"
   }
+};
+
+const mergeContactContent = (dataContact?: Partial<SiteContent['contact']>): SiteContent['contact'] => {
+  const merged = { ...DEFAULT_CONTENT.contact, ...dataContact };
+  if (merged.email === "coaveadmin@gmail.com") {
+    merged.email = DEFAULT_CONTENT.contact.email;
+  }
+  if (merged.instagram === "@coave_coaching") {
+    merged.instagram = DEFAULT_CONTENT.contact.instagram;
+  }
+  return merged;
 };
 
 // --- Components ---
@@ -285,7 +296,7 @@ const AdminDashboard = ({ user, onLogout }: { user: User, onLogout: () => void }
           ceoMessage: { ...DEFAULT_CONTENT.ceoMessage, ...data.ceoMessage },
           values: data.values || DEFAULT_CONTENT.values,
           growthModel: data.growthModel || DEFAULT_CONTENT.growthModel,
-          contact: { ...DEFAULT_CONTENT.contact, ...data.contact },
+          contact: mergeContactContent(data.contact),
         });
       }
       if (activeTab === 'content') setLoading(false);
@@ -2494,7 +2505,7 @@ export default function App() {
           ceoMessage: { ...DEFAULT_CONTENT.ceoMessage, ...data.ceoMessage },
           values: data.values || DEFAULT_CONTENT.values,
           growthModel: data.growthModel || DEFAULT_CONTENT.growthModel,
-          contact: { ...DEFAULT_CONTENT.contact, ...data.contact },
+          contact: mergeContactContent(data.contact),
         });
       }
       setIsContentLoaded(true);
