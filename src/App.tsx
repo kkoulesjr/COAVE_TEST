@@ -135,7 +135,9 @@ interface SiteContent {
     title: string;
     description: string;
     email: string;
+    blog?: string;
     instagram: string;
+    instagramUrl?: string;
     linkedin: string;
     kakao?: string;
   };
@@ -202,7 +204,9 @@ const DEFAULT_CONTENT: SiteContent = {
     title: "Start Your Journey",
     description: "당신의 성장을 위한 첫 번째 대화를 시작하세요. 코에이브의 문은 정기적인 코칭 상담을 원하는 분들에게 언제나 열려있습니다.",
     email: "coave_lab@naver.com",
-    instagram: "@coave_leb",
+    blog: "https://blog.naver.com/coave_lab",
+    instagram: "@coave_lab",
+    instagramUrl: "https://www.instagram.com/coave_lab/",
     linkedin: "Coave Coaching Lab",
     kakao: "https://open.kakao.com/me/coave"
   }
@@ -213,8 +217,14 @@ const mergeContactContent = (dataContact?: Partial<SiteContent['contact']>): Sit
   if (merged.email === "coaveadmin@gmail.com") {
     merged.email = DEFAULT_CONTENT.contact.email;
   }
-  if (merged.instagram === "@coave_coaching") {
+  if (merged.instagram === "@coave_coaching" || merged.instagram === "@coave_leb") {
     merged.instagram = DEFAULT_CONTENT.contact.instagram;
+  }
+  if (!merged.blog) {
+    merged.blog = DEFAULT_CONTENT.contact.blog;
+  }
+  if (!merged.instagramUrl) {
+    merged.instagramUrl = DEFAULT_CONTENT.contact.instagramUrl;
   }
   return merged;
 };
@@ -1048,12 +1058,32 @@ const AdminDashboard = ({ user, onLogout }: { user: User, onLogout: () => void }
                         />
                       </div>
                       <div className="space-y-2">
+                        <label className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">Blog Link</label>
+                        <input 
+                          type="text"
+                          value={content.contact.blog || ""}
+                          onChange={(e) => updateContentField('contact', 'blog', e.target.value)}
+                          className="w-full bg-brand-cream/30 border border-brand-navy/10 rounded-sm px-4 py-3 text-sm"
+                          placeholder="https://blog.naver.com/..."
+                        />
+                      </div>
+                      <div className="space-y-2">
                         <label className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">Instagram</label>
                         <input 
                           type="text"
                           value={content.contact.instagram}
                           onChange={(e) => updateContentField('contact', 'instagram', e.target.value)}
                           className="w-full bg-brand-cream/30 border border-brand-navy/10 rounded-sm px-4 py-3 text-sm"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">Instagram Link</label>
+                        <input 
+                          type="text"
+                          value={content.contact.instagramUrl || ""}
+                          onChange={(e) => updateContentField('contact', 'instagramUrl', e.target.value)}
+                          className="w-full bg-brand-cream/30 border border-brand-navy/10 rounded-sm px-4 py-3 text-sm"
+                          placeholder="https://www.instagram.com/..."
                         />
                       </div>
                       <div className="space-y-2">
@@ -2351,30 +2381,55 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
                   href={content.kakao}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 group cursor-pointer"
+                  className="flex items-center gap-4 group cursor-pointer w-fit"
                   whileHover={{ x: 5 }}
                 >
-                  <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold transition-colors">
+                  <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
                       <path d="M12 3C7.029 3 3 6.129 3 10c0 2.508 1.631 4.708 4.14 5.968l-1.04 3.79c-.06.22.06.45.28.53.07.02.14.03.2.03.16 0 .31-.08.38-.23l4.58-3.04c.15.01.3.02.46.02 4.971 0 9-3.129 9-7 0-3.871-4.029-7-9-7z" />
                       <text x="12" y="11.5" fontSize="4.5" fontWeight="900" textAnchor="middle" fill="black">TALK</text>
                     </svg>
                   </div>
-                  <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors font-medium">카카오톡 오픈채팅</span>
+                  <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors duration-300 font-medium">카카오톡 오픈채팅</span>
                 </motion.a>
               )}
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center opacity-70">
-                  <Mail size={16} />
+              <motion.a
+                href={content.blog || "https://blog.naver.com/coave_lab"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 group cursor-pointer w-fit"
+                whileHover={{ x: 5 }}
+              >
+                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center text-brand-cream group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:text-brand-navy group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300">
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="w-[18px] h-[18px]">
+                    <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5.2l-3.3 2.8a.5.5 0 0 1-.8-.4V18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+                    <text
+                      x="12"
+                      y="13.8"
+                      fontSize="9"
+                      fontWeight="800"
+                      fontFamily="sans-serif"
+                      textAnchor="middle"
+                      className="fill-[#0B1E33] group-hover:fill-[#D4AF37] transition-colors duration-300"
+                    >
+                      B
+                    </text>
+                  </svg>
                 </div>
-                <span className="text-sm tracking-wider opacity-70">{content.email}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center opacity-70">
+                <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors duration-300 font-medium">블로그 바로가기</span>
+              </motion.a>
+              <motion.a
+                href={content.instagramUrl || "https://www.instagram.com/coave_lab/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 group cursor-pointer w-fit"
+                whileHover={{ x: 5 }}
+              >
+                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center text-brand-cream group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:text-brand-navy group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300">
                   <Instagram size={16} />
                 </div>
-                <span className="text-sm tracking-wider opacity-70">{content.instagram}</span>
-              </div>
+                <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors duration-300 font-medium">인스타그램 바로가기</span>
+              </motion.a>
               <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center opacity-70">
                   <Linkedin size={16} />
@@ -2425,13 +2480,16 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
                   />
                 </div>
                 <div className="space-y-4">
-                  <label htmlFor="email-address" className="text-[10px] uppercase tracking-widest font-bold block opacity-60">Email Address</label>
+                  <label htmlFor="email-address" className="text-[10px] uppercase tracking-widest font-bold block opacity-60">
+                    Your Email <span className="normal-case tracking-normal font-normal ml-1.5 opacity-80">· 회신받으실 본인 이메일</span>
+                  </label>
                   <input 
                     id="email-address"
                     name="email" 
                     type="email" 
                     required
-                    className="w-full bg-transparent border-b border-brand-cream/20 py-2 focus:ring-0 focus:border-brand-gold outline-none transition-all" 
+                    placeholder="답변 받으실 이메일을 입력해 주세요 (예: name@example.com)"
+                    className="w-full bg-transparent border-b border-brand-cream/20 py-2 focus:ring-0 focus:border-brand-gold outline-none transition-all placeholder:text-brand-cream/35 placeholder:text-sm" 
                   />
                 </div>
                 <div className="space-y-4">
