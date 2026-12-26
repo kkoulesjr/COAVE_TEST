@@ -146,7 +146,7 @@ interface SiteContent {
 
 const DEFAULT_CONTENT: SiteContent = {
   hero: {
-    badge: "Professional Coaching Lab",
+    badge: "Professional Lab",
     titleMain: "Dialogue",
     titleItalic: "as a Weaving Art",
     description: "당신의 일상이 예술이 되는 순간, 코에이브가 함께 대화로 삶의 문양을 엮어갑니다.",
@@ -155,8 +155,8 @@ const DEFAULT_CONTENT: SiteContent = {
   },
   about: {
     subtitle: "The Concept",
-    title: "Coaching + Weave",
-    description1: "코에이브(COAVE)는 코칭(Coaching)과 엮다(Weave)의 합성어로, 코치와 코치이가 대화를 통해 흩어진 생각의 실타래를 정교하게 엮어 새로운 삶의 무늬를 만들어가는 과정을 상징합니다.",
+    title: "Co + Weave",
+    description1: "코에이브(COAVE)는 Co(함께) + Weave(직조하다)의 합성어로, 코치와 코치이가 대화를 통해 흩어진 생각의 실타래를 정교하게 엮어 새로운 삶의 무늬를 만들어가는 과정을 상징합니다.",
     description2: "우리는 단순히 답을 주는 것을 넘어, 당신이 이미 가지고 있는 지혜의 실들을 발견하고 그것이 아름다운 직물이 될 수 있도록 섬세하게 돕는 '라이프 위버(Life Weaver)'들의 안식처입니다.",
     cta: "Our Vision"
   },
@@ -177,7 +177,7 @@ const DEFAULT_CONTENT: SiteContent = {
     content1: "COAVE는 한 사람의 성장이 개인의 변화에 머무르지 않고, 가정의 변화가 되고, 조직의 변화가 되며, 더 나은 사회로 확장될 수 있다고 믿습니다.",
     content2: "우리는 사람 안에 이미 존재하는 가능성을 발견하고, 그 가능성이 배움과 실천을 통해 현실이 되도록 돕는 지속 가능한 성장의 구조를 만들어갑니다.",
     content3: "한 사람의 성장이 조직의 변화가 되고, 조직의 변화가 더 나은 세상으로 확장되는 성장 생태계를 만드는 것.",
-    footer: "그것이 COAVE Coaching Lab 가 꿈꾸는 비전입니다."
+    footer: "그것이 COAVE Lab이 꿈꾸는 비전입니다."
   },
   values: [
     { letter: "C", label: "Connect", description: "사람과 사람, 경험과 통찰, 현재와 미래를 연결합니다." },
@@ -196,7 +196,7 @@ const DEFAULT_CONTENT: SiteContent = {
   ceoMessage: {
     subtitle: "CEO Message",
     title: "Connecting Your Potential to Reality",
-    message: "안녕하세요.\nCOAVE를 찾아주신 여러분께 진심으로 감사드립니다.\n\n우리는 모두 더 나은 삶을 꿈꿉니다.\n그러나 진정한 변화는 누군가 정답을 알려줄 때가 아니라,\n내 안에 이미 존재하는 가능성을 발견하고\n그 가능성을 행동으로 연결할 때 시작된다고 믿습니다.\n\nCOAVE는 Coaching과 Weave의 의미처럼,\n사람과 사람,\n배움과 실천,\n현재와 미래,\n가능성과 변화의 순간들을 연결하기 위해 시작된 브랜드입니다.\n\n우리는 한 사람의 성장이\n개인의 변화에 머무르지 않고,\n가정의 변화가 되고,\n조직의 변화가 되며,\n더 나은 사회로 확장될 수 있다고 믿습니다.\n\nCOAVE는 단순히 코칭을 제공하는 곳이 아니라,\n한 사람 안에 이미 존재하는 가능성이\n삶 속에서 현실이 되도록 함께하는\n진정한 성장 파트너가 되고자 합니다.\n\n여러분의 가능성이\n가치 있는 변화로 이어지는 여정에\nCOAVE가 함께하겠습니다.\n\n감사합니다.",
+    message: "안녕하세요.\nCOAVE를 찾아주신 여러분께 진심으로 감사드립니다.\n\n우리는 모두 더 나은 삶을 꿈꿉니다.\n그러나 진정한 변화는 누군가 정답을 알려줄 때가 아니라,\n내 안에 이미 존재하는 가능성을 발견하고\n그 가능성을 행동으로 연결할 때 시작된다고 믿습니다.\n\nCOAVE는 Co(함께)와 Weave(직조하다)의 의미처럼,\n사람과 사람,\n배움과 실천,\n현재와 미래,\n가능성과 변화의 순간들을 연결하기 위해 시작된 브랜드입니다.\n\n우리는 한 사람의 성장이\n개인의 변화에 머무르지 않고,\n가정의 변화가 되고,\n조직의 변화가 되며,\n더 나은 사회로 확장될 수 있다고 믿습니다.\n\nCOAVE는 단순히 코칭을 제공하는 곳이 아니라,\n한 사람 안에 이미 존재하는 가능성이\n삶 속에서 현실이 되도록 함께하는\n진정한 성장 파트너가 되고자 합니다.\n\n여러분의 가능성이\n가치 있는 변화로 이어지는 여정에\nCOAVE가 함께하겠습니다.\n\n감사합니다.",
     name: "이인주",
     position: "Learning Director"
   },
@@ -208,7 +208,7 @@ const DEFAULT_CONTENT: SiteContent = {
     blog: "https://blog.naver.com/coave_lab",
     instagram: "@coave_lab",
     instagramUrl: "https://www.instagram.com/coave_lab/",
-    linkedin: "Coave Coaching Lab",
+    linkedin: "Coave Lab",
     linkedinUrl: "https://www.linkedin.com/in/inju-lee-965761458/",
     kakao: "https://open.kakao.com/me/coave"
   }
@@ -231,6 +231,50 @@ const mergeContactContent = (dataContact?: Partial<SiteContent['contact']>): Sit
   if (!merged.linkedinUrl) {
     merged.linkedinUrl = DEFAULT_CONTENT.contact.linkedinUrl;
   }
+  if (/^coave\s+coaching\s+lab$/i.test(merged.linkedin.trim())) {
+    merged.linkedin = "Coave Lab";
+  }
+  return merged;
+};
+
+const mergeHeroContent = (dataHero?: Partial<SiteContent['hero']>): SiteContent['hero'] => {
+  const merged = { ...DEFAULT_CONTENT.hero, ...dataHero };
+  if (/^professional\s+coaching\s+lab$/i.test(merged.badge.trim())) {
+    merged.badge = "Professional Lab";
+  }
+  return merged;
+};
+
+const mergeVisionContent = (dataVision?: Partial<SiteContent['vision']>): SiteContent['vision'] => {
+  const merged = { ...DEFAULT_CONTENT.vision, ...dataVision };
+  merged.footer = merged.footer.replace(
+    /COAVE\s+Coaching\s+Lab\s*(가|이)/gi,
+    "COAVE Lab이"
+  ).replace(
+    /COAVE\s+Coaching\s+Lab/gi,
+    "COAVE Lab"
+  );
+  return merged;
+};
+
+const mergeAboutContent = (dataAbout?: Partial<SiteContent['about']>): SiteContent['about'] => {
+  const merged = { ...DEFAULT_CONTENT.about, ...dataAbout };
+  if (/^coaching\s*\+\s*weave$/i.test(merged.title.trim())) {
+    merged.title = "Co + Weave";
+  }
+  merged.description1 = merged.description1.replace(
+    /코칭\(Coaching\)과\s*엮다\(Weave\)/g,
+    "Co(함께) + Weave(직조하다)"
+  );
+  return merged;
+};
+
+const mergeCeoMessageContent = (dataCeoMessage?: Partial<SiteContent['ceoMessage']>): SiteContent['ceoMessage'] => {
+  const merged = { ...DEFAULT_CONTENT.ceoMessage, ...dataCeoMessage };
+  merged.message = merged.message.replace(
+    /Coaching과\s*Weave의\s*의미처럼/g,
+    "Co(함께)와 Weave(직조하다)의 의미처럼"
+  );
   return merged;
 };
 
@@ -303,12 +347,12 @@ const AdminDashboard = ({ user, onLogout }: { user: User, onLogout: () => void }
       if (snapshot.exists()) {
         const data = snapshot.data() as any;
         setContent({
-          hero: { ...DEFAULT_CONTENT.hero, ...data.hero },
-          about: { ...DEFAULT_CONTENT.about, ...data.about },
+          hero: mergeHeroContent(data.hero),
+          about: mergeAboutContent(data.about),
           philosophy: { ...DEFAULT_CONTENT.philosophy, ...data.philosophy },
           mission: { ...DEFAULT_CONTENT.mission, ...data.mission },
-          vision: { ...DEFAULT_CONTENT.vision, ...data.vision },
-          ceoMessage: { ...DEFAULT_CONTENT.ceoMessage, ...data.ceoMessage },
+          vision: mergeVisionContent(data.vision),
+          ceoMessage: mergeCeoMessageContent(data.ceoMessage),
           values: data.values || DEFAULT_CONTENT.values,
           growthModel: data.growthModel || DEFAULT_CONTENT.growthModel,
           contact: mergeContactContent(data.contact),
@@ -1262,21 +1306,15 @@ const Navbar = () => {
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex items-center gap-4 group cursor-pointer"
+            className="flex items-center group cursor-pointer"
             onClick={() => {
               scrollToSection('home');
               setIsMenuOpen(false);
             }}
           >
-            <img 
-              src="/logo_bg_removed.png" 
-              className="h-10 md:h-12 w-auto object-contain" 
-              alt="COAVE" 
-              onError={(e) => (e.currentTarget.style.display = 'none')}
-            />
             <div className="flex flex-col items-center leading-none gap-0.5 text-center">
-              <span className="text-xl font-serif font-bold tracking-[0.15em] text-brand-navy">COAVE</span>
-              <span className="text-[7px] uppercase tracking-[0.4em] font-bold text-brand-gold opacity-80">Coaching Lab</span>
+              <span className="text-xl font-serif font-bold tracking-[0.15em] pl-[0.15em] text-brand-navy">COAVE</span>
+              <span className="text-[7px] uppercase tracking-[0.4em] pl-[0.4em] font-bold text-brand-gold opacity-80">Lab</span>
             </div>
           </motion.div>
 
@@ -1331,8 +1369,8 @@ const Navbar = () => {
           >
             <div className="flex flex-col gap-10 items-center w-full max-w-xs transition-all">
               <div className="mb-8 flex flex-col items-center leading-none gap-0.5 text-center">
-                <span className="text-4xl font-serif font-bold tracking-[0.15em] text-brand-navy">COAVE</span>
-                <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-brand-gold opacity-80">Coaching Lab</span>
+                <span className="text-4xl font-serif font-bold tracking-[0.15em] pl-[0.15em] text-brand-navy">COAVE</span>
+                <span className="text-[10px] uppercase tracking-[0.4em] pl-[0.4em] font-bold text-brand-gold opacity-80">Lab</span>
               </div>
               
               <div className="flex flex-col gap-6 w-full">
@@ -1370,7 +1408,7 @@ const Navbar = () => {
                 <Linkedin size={22} className="hover:text-brand-gold transition-colors" />
               </div>
               <p className="text-[10px] uppercase tracking-[0.3em] font-medium text-brand-navy/30">
-                &copy; {new Date().getFullYear()} Coave Coaching Lab
+                &copy; {new Date().getFullYear()} COAVE Lab
               </p>
             </div>
           </motion.div>
@@ -2154,7 +2192,7 @@ const PhilosophySection = ({ content }: { content: SiteContent['philosophy'] }) 
           </motion.div>
           
           <motion.h3 variants={item} className="text-2xl md:text-4xl font-serif mb-16 break-keep leading-[1.4] tracking-tight">
-            COAVE는 Coaching과 Weave의 <br className="hidden md:block" /> 만남에서 시작되었습니다.
+            COAVE는 Co와 Weave의 <br className="hidden md:block" /> 만남에서 시작되었습니다.
           </motion.h3>
 
           <div className="mb-20">
@@ -2338,7 +2376,7 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
           body: JSON.stringify({
             access_key: accessKey,
             subject: `[COAVE 문의] ${service} - ${name}님`,
-            from_name: 'COAVE Coaching Lab',
+            from_name: 'COAVE Lab',
             replyto: email,
             name,
             email,
@@ -2581,7 +2619,7 @@ const Footer = ({ onLogin }: { onLogin?: () => void }) => {
           </div>
         </div>
         <p className="text-[10px] uppercase tracking-[0.3em] font-medium text-brand-navy/40 mb-8">
-          &copy; {new Date().getFullYear()} Coave Coaching Lab. Designed with elegance.
+          &copy; {new Date().getFullYear()} COAVE Lab. Designed with elegance.
         </p>
         <div className="flex justify-center gap-6 opacity-40 mb-6">
            <a href="#" className="hover:text-brand-gold transition-colors text-[10px] uppercase tracking-widest">Privacy</a>
@@ -2622,12 +2660,12 @@ export default function App() {
       if (snapshot.exists()) {
         const data = snapshot.data() as any;
         setSiteContent({
-          hero: { ...DEFAULT_CONTENT.hero, ...data.hero },
-          about: { ...DEFAULT_CONTENT.about, ...data.about },
+          hero: mergeHeroContent(data.hero),
+          about: mergeAboutContent(data.about),
           philosophy: { ...DEFAULT_CONTENT.philosophy, ...data.philosophy },
           mission: { ...DEFAULT_CONTENT.mission, ...data.mission },
-          vision: { ...DEFAULT_CONTENT.vision, ...data.vision },
-          ceoMessage: { ...DEFAULT_CONTENT.ceoMessage, ...data.ceoMessage },
+          vision: mergeVisionContent(data.vision),
+          ceoMessage: mergeCeoMessageContent(data.ceoMessage),
           values: data.values || DEFAULT_CONTENT.values,
           growthModel: data.growthModel || DEFAULT_CONTENT.growthModel,
           contact: mergeContactContent(data.contact),
