@@ -139,6 +139,7 @@ interface SiteContent {
     instagram: string;
     instagramUrl?: string;
     linkedin: string;
+    linkedinUrl?: string;
     kakao?: string;
   };
 }
@@ -208,6 +209,7 @@ const DEFAULT_CONTENT: SiteContent = {
     instagram: "@coave_lab",
     instagramUrl: "https://www.instagram.com/coave_lab/",
     linkedin: "Coave Coaching Lab",
+    linkedinUrl: "https://www.linkedin.com/in/inju-lee-965761458/",
     kakao: "https://open.kakao.com/me/coave"
   }
 };
@@ -225,6 +227,9 @@ const mergeContactContent = (dataContact?: Partial<SiteContent['contact']>): Sit
   }
   if (!merged.instagramUrl) {
     merged.instagramUrl = DEFAULT_CONTENT.contact.instagramUrl;
+  }
+  if (!merged.linkedinUrl) {
+    merged.linkedinUrl = DEFAULT_CONTENT.contact.linkedinUrl;
   }
   return merged;
 };
@@ -1093,6 +1098,16 @@ const AdminDashboard = ({ user, onLogout }: { user: User, onLogout: () => void }
                           value={content.contact.linkedin}
                           onChange={(e) => updateContentField('contact', 'linkedin', e.target.value)}
                           className="w-full bg-brand-cream/30 border border-brand-navy/10 rounded-sm px-4 py-3 text-sm"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">LinkedIn Link</label>
+                        <input 
+                          type="text"
+                          value={content.contact.linkedinUrl || ""}
+                          onChange={(e) => updateContentField('contact', 'linkedinUrl', e.target.value)}
+                          className="w-full bg-brand-cream/30 border border-brand-navy/10 rounded-sm px-4 py-3 text-sm"
+                          placeholder="https://www.linkedin.com/in/..."
                         />
                       </div>
                     </div>
@@ -2430,12 +2445,18 @@ const ContactSection = ({ content }: { content: SiteContent['contact'] }) => {
                 </div>
                 <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors duration-300 font-medium">인스타그램 바로가기</span>
               </motion.a>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center opacity-70">
+              <motion.a
+                href={content.linkedinUrl || "https://www.linkedin.com/in/inju-lee-965761458/"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 group cursor-pointer w-fit"
+                whileHover={{ x: 5 }}
+              >
+                <div className="w-10 h-10 rounded-full border border-brand-cream/20 flex items-center justify-center text-brand-cream group-hover:bg-brand-gold group-hover:border-brand-gold group-hover:text-brand-navy group-hover:shadow-[0_0_20px_rgba(212,175,55,0.3)] transition-all duration-300">
                   <Linkedin size={16} />
                 </div>
-                <span className="text-sm tracking-wider opacity-70">{content.linkedin}</span>
-              </div>
+                <span className="text-sm tracking-wider group-hover:text-brand-gold transition-colors duration-300 font-medium">링크드인 1촌 맺기</span>
+              </motion.a>
             </div>
           </motion.div>
           
