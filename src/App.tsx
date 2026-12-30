@@ -1594,7 +1594,7 @@ const CEOMessageSection = ({ content }: { content: SiteContent['ceoMessage'] }) 
             {/* Logo Accent */}
             <div className="absolute -bottom-8 -right-8 w-36 h-36 bg-brand-gold rounded-full flex items-center justify-center p-5 shadow-2xl overflow-hidden border-4 border-white">
               <img 
-                src="/logo_bg_removed.png" 
+                src="/logo_bg_removed.png?v=2" 
                 className="w-full h-auto object-contain brightness-0 invert scale-110" 
                 alt="COAVE" 
               />
@@ -2608,7 +2608,7 @@ const Footer = ({ onLogin }: { onLogin?: () => void }) => {
       <div className="max-w-7xl mx-auto px-6 text-center">
         <div className="mb-6 flex flex-col items-center gap-4">
           <img 
-            src="/logo_bg_removed.png" 
+            src="/logo_bg_removed.png?v=2" 
             className="h-12 w-auto object-contain opacity-80 grayscale hover:grayscale-0 transition-all duration-700" 
             alt="COAVE" 
             onError={(e) => (e.currentTarget.style.display = 'none')}
